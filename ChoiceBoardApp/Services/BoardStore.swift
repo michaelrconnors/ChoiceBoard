@@ -1,0 +1,106 @@
+import Foundation
+
+/// Owns the board pages, persists them locally, and speaks selections.
+/// Local-first: everything works offline; backend sync is a later concern.
+@MainActor
+final class BoardStore: ObservableObject {
+    @Published var pages: [BoardPage] {
+        didSet { save() }
+    }
+    @Published var currentPageIndex: Int = 0
+    /// Message built up by the user before speaking it.
+    @Published var messageBuffer: [ChoiceItem] = []
+
+    private let storageKey = "choiceboard.pages.v1"
+
+    init() {
+        if let data = UserDefaults.standard.data(forKey: storageKey),
+           let decoded = try? JSONDecoder().decode([BoardPage].self, from: data) {
+            pages = decoded
+        } else {
+            pages = BoardStore.defaultPages
+            save()
+        }
+    }
+
+    var currentPage: BoardPage? {
+        guard !pages.isEmpty else { return nil }
+        return pages[min(currentPageIndex, pages.count - 1)]
+    }
+
+    func select(_ item: ChoiceItem) {
+        messageBuffer.append(item)
+        SpeechService.shared.speak(item.speechText)
+    }
+
+    func clearMessage() {
+        messageBuffer.removeAll()
+    }
+
+    // MARK: - Editing
+
+    func upsert(_ item: ChoiceItem, inPage pageIndex: Int) {
+        guard pages.indices.contains(pageIndex) else { return }
+        if let idx = pages[pageIndex].items.firstIndex(where: { $0.id == item.id }) {
+            pages[pageIndex].items[idx] = item
+        } else {
+            pages[pageIndex].items.append(item)
+        }
+    }
+
+    func delete(_ item: ChoiceItem, fromPage pageIndex: Int) {
+        guard pages.indices.contains(pageIndex) else { return }
+        pages[pageIndex].items.removeAll { $0.id == item.id }
+    }
+
+    func move(_ item: ChoiceItem, from source: Int, to destination: Int) {
+        guard pages.indices.contains(source), pages.indices.contains(destination) else { return }
+        pages[destination].items.append(item)
+        pages[source].items.removeAll { $0.id == item.id }
+    }
+
+    func addPage(name: String) {
+        pages.append(BoardPage(name: name, symbolName: "square.grid.2x2", items: []))
+    }
+
+    func renamePage(_ id: UUID, to name: String) {
+        guard let idx = pages.firstIndex(where: { $0.id == id }) else { return }
+        pages[idx].name = name
+    }
+
+    func deletePage(_ id: UUID) {
+        guard pages.count > 1, let idx = pages.firstIndex(where: { $0.id == id }) else { return }
+        pages.remove(at: idx)
+        currentPageIndex = min(currentPageIndex, pages.count - 1)
+    }
+
+    func speakMessage() {
+        let text = messageBuffer.map(\.speechText).joined(separator: ", ")
+        guard !text.isEmpty else { return }
+        SpeechService.shared.speak(text)
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(pages) {
+            UserDefaults.standard.set(data, forKey: storageKey)
+        }
+    }
+
+    /// Starter vocabulary so the app is usable on first launch.
+    private static let defaultPages: [BoardPage] = [
+        BoardPage(name: "Favorites", symbolName: "star.fill", items: [
+            ChoiceItem(label: "I", symbolName: "person.fill"),
+            ChoiceItem(label: "you", symbolName: "person.2.fill"),
+            ChoiceItem(label: "want", symbolName: "hand.point.up.fill"),
+            ChoiceItem(label: "like", symbolName: "heart.fill"),
+            ChoiceItem(label: "more", symbolName: "plus.circle.fill"),
+            ChoiceItem(label: "stop", symbolName: "stop.circle.fill"),
+        ]),
+        BoardPage(name: "Food", symbolName: "fork.knife", items: [
+            ChoiceItem(label: "eat", symbolName: "fork.knife"),
+            ChoiceItem(label: "drink", symbolName: "cup.and.saucer.fill"),
+            ChoiceItem(label: "hungry", symbolName: "face.smiling"),
+            ChoiceItem(label: "thirsty", symbolName: "drop.fill"),
+        ]),
+    ]
+}
