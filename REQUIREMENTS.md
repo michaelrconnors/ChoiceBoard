@@ -30,6 +30,7 @@ An iPad app for **Emmett** that provides an augmentative and alternative communi
 ## Decisions
 
 - **2026-12-22 — v1 is backend-free (Option 1):** pure local app, no server. The Spring Boot `ChoiceBoard` repo is parked for a future sync/board-pack service if the prototype proves useful. Priority: get the prototype into family testing.
+- **2026-12-25 — Dev machine upgrade:** the 2015 MacBook Pro (maxes out at Monterey/Xcode 14.2, too old for the iPadOS 18 SDK) is being replaced with an M5 MacBook Air running current macOS + Xcode. Eye tracking requires iPadOS 18+, which requires Xcode 16+ on macOS Sonoma/Sequoia+.
 
 ## Open Questions
 
