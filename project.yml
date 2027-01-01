@@ -18,3 +18,17 @@ targets:
         SWIFT_VERSION: "5.0"
         DEVELOPMENT_TEAM: DV8K8XQHD4
         CODE_SIGN_STYLE: Automatic
+  ChoiceBoardAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ChoiceBoardAppTests
+    dependencies:
+      - target: ChoiceBoardApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.michaelrconnors.choiceboard.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        DEVELOPMENT_TEAM: DV8K8XQHD4
+        CODE_SIGN_STYLE: Automatic

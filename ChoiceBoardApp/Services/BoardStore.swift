@@ -105,6 +105,25 @@ final class BoardStore: ObservableObject {
         }
     }
 
+    /// Adds the built-in gaze practice page (huge targets, few choices)
+    /// so a first eye-tracking session is about the gaze system, not the UI.
+    func addPracticePage() {
+        pages.append(BoardStore.practicePage)
+        currentPageIndex = pages.count - 1
+    }
+
+    /// A page with only four very large targets, spread for easy gaze testing.
+    static let practicePage = BoardPage(
+        name: "Practice",
+        symbolName: "eye.circle.fill",
+        items: [
+            ChoiceItem(label: "YES", symbolName: "checkmark.circle.fill", spokenText: "yes"),
+            ChoiceItem(label: "NO", symbolName: "xmark.circle.fill", spokenText: "no"),
+            ChoiceItem(label: "MORE", symbolName: "plus.circle.fill", spokenText: "more"),
+            ChoiceItem(label: "STOP", symbolName: "stop.circle.fill", spokenText: "stop"),
+        ]
+    )
+
     /// Starter vocabulary so the app is usable on first launch.
     /// Only used on first launch (or after a reset); user edits persist.
     private static let defaultPages: [BoardPage] = [

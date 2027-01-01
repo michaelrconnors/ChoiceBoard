@@ -4,6 +4,7 @@ import SwiftUI
 /// Targets are intentionally big and well-spaced for eye-gaze dwell selection.
 struct BoardGridView: View {
     @EnvironmentObject var store: BoardStore
+    @Environment(\.dismiss) private var dismiss
 
     @State private var editingItem: ChoiceItem?
     @State private var showingNewTile = false
@@ -88,6 +89,12 @@ struct BoardGridView: View {
                         showingGazeSettings = true
                     } label: {
                         Label("Gaze & Layout", systemImage: "eye.circle.fill")
+                    }
+                    Button {
+                        store.addPracticePage()
+                        dismiss()
+                    } label: {
+                        Label("Add Practice Page", systemImage: "eye.circle.fill")
                     }
                 } label: {
                     Label("Manage", systemImage: "ellipsis.circle.fill")

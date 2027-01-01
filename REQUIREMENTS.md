@@ -24,8 +24,8 @@ An iPad app for **Emmett** that provides an augmentative and alternative communi
 ## Distribution & Licensing
 
 - Goal: **open-source**, available for families supported by the non-profit
-- License: TBD (recommend a permissive license like MIT or Apache 2.0 for reuse by other families/organizations)
-- Repository: online repo exists but is not yet connected to this local project
+- License: **MIT** (resolved 2027-01-01) — free for any family, school, or organization to use, modify, and share
+- Repository: https://github.com/michaelrconnors/ChoiceBoard (connected, main branch)
 
 ## Decisions
 
@@ -58,6 +58,11 @@ An iPad app for **Emmett** that provides an augmentative and alternative communi
 
 - 2026-12-22: Scaffolded SwiftUI app in `ChoiceBoardApp/` — models (`ChoiceItem`, `BoardPage`), local-first store, TTS speech service, gaze-friendly grid UI with large targets. See `ChoiceBoardApp/SETUP_ON_MAC.md` for build instructions.
 - 2026-12-22: Added v1 editing features — tile editor (add/edit/delete via long-press context menu), page manager (add/rename/delete pages), board export/import as a JSON file (share sheet / document picker) for moving configured boards between test iPads without a backend.
+- 2026-12-31: Connected local project to GitHub repo `michaelrconnors/ChoiceBoard` (main branch, pushed).
+- 2027-01-01: **Eye tracking confirmed working on the iPad Air 5th gen (M1).** First real gaze session with Emmett still pending.
+- 2027-01-01: Added gaze-friendly layout tuning (Manage → Gaze & Layout: per-user tile size and spacing sliders, persisted on-device).
+- 2027-01-01: **License resolved: MIT** (see `LICENSE`). Added `README.md` with a dedication to Emmett. Open question #4 (Tobii Dynavox mirroring) remains open pending a real session.
+- 2027-01-01: Added unit test target (`ChoiceBoardAppTests`, 14 tests covering models, export/import round-trip, and BoardStore editing) — all passing on the iPad simulator. Added a built-in gaze **Practice page** (4 huge targets) via Manage → Add Practice Page for first eye-tracking sessions.
 
 ## Notes
 

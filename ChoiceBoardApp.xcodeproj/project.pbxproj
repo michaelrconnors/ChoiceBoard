@@ -8,26 +8,45 @@
 
 /* Begin PBXBuildFile section */
 		004659F3272E67BAF525ECBD /* BoardGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E04411EE3ABF2AC0C933032F /* BoardGridView.swift */; };
+		02D7AA90986903C06A69D47A /* BoardLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D75B87AFE8E6149943F0B81A /* BoardLogicTests.swift */; };
 		0935B0D3B52FE85F7E9B4CB1 /* PageManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE77CADF7E16AC35B404C15 /* PageManagerView.swift */; };
 		17F17E8E704EDDAB332798F9 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5633DAD57C3C00BC318DC95 /* SpeechService.swift */; };
 		2D235051A7219C939EDE7F42 /* TileEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F8BB2A06043C1153569F3B9 /* TileEditorView.swift */; };
 		2FEDD35F1C7637E042B3B8BB /* BoardFileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684D5DA588FFA0C1510E58B4 /* BoardFileService.swift */; };
 		4376995BD75667CFE368F7F9 /* ChoiceBoardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5EF05BCAF4FDE9C9A09608 /* ChoiceBoardApp.swift */; };
+		5DB08A0D52E687FA0A479130 /* SpeechSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925DB0F1B2A6E7E2CDC54DB1 /* SpeechSettingsView.swift */; };
 		64593A5A5E976A5175120457 /* BoardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACCD97B52FE2A3E989B13152 /* BoardStore.swift */; };
+		72A0B398C31724050DB28C22 /* GazeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0937FC19BCC132E6762FCB10 /* GazeSettingsView.swift */; };
 		8DD599C6AA32AC3D3094A50C /* ChoiceTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632E8844067E91E08ECEED17 /* ChoiceTile.swift */; };
 		AA691D698958139C82DD6515 /* ChoiceItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6E2144CDD9F6403E2F8BD7B /* ChoiceItem.swift */; };
+		E4CCCABAEAE3CCD07CC3F658 /* SymbolPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0945B48E63E1E862D41FE5B4 /* SymbolPickerView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		8EDF9123F1C3ADB3F5CD265C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 88D26816561B2DDF0508FB74 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 790EE4CB5C8D2F0F26F31DE1;
+			remoteInfo = ChoiceBoardApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0937FC19BCC132E6762FCB10 /* GazeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GazeSettingsView.swift; sourceTree = "<group>"; };
+		0945B48E63E1E862D41FE5B4 /* SymbolPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymbolPickerView.swift; sourceTree = "<group>"; };
+		20488E0DF57BF44C485FCE94 /* ChoiceBoardAppTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChoiceBoardAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4AE77CADF7E16AC35B404C15 /* PageManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageManagerView.swift; sourceTree = "<group>"; };
 		4C5EF05BCAF4FDE9C9A09608 /* ChoiceBoardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoiceBoardApp.swift; sourceTree = "<group>"; };
 		632E8844067E91E08ECEED17 /* ChoiceTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoiceTile.swift; sourceTree = "<group>"; };
 		684D5DA588FFA0C1510E58B4 /* BoardFileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardFileService.swift; sourceTree = "<group>"; };
 		696529B07CA87D832295E866 /* ChoiceBoardApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChoiceBoardApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F8BB2A06043C1153569F3B9 /* TileEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileEditorView.swift; sourceTree = "<group>"; };
+		925DB0F1B2A6E7E2CDC54DB1 /* SpeechSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechSettingsView.swift; sourceTree = "<group>"; };
 		ACCD97B52FE2A3E989B13152 /* BoardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardStore.swift; sourceTree = "<group>"; };
 		B6E2144CDD9F6403E2F8BD7B /* ChoiceItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoiceItem.swift; sourceTree = "<group>"; };
 		C5633DAD57C3C00BC318DC95 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		D75B87AFE8E6149943F0B81A /* BoardLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardLogicTests.swift; sourceTree = "<group>"; };
 		E04411EE3ABF2AC0C933032F /* BoardGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardGridView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -73,6 +92,7 @@
 			isa = PBXGroup;
 			children = (
 				696529B07CA87D832295E866 /* ChoiceBoardApp.app */,
+				20488E0DF57BF44C485FCE94 /* ChoiceBoardAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -81,8 +101,17 @@
 			isa = PBXGroup;
 			children = (
 				5F57D2EB6400322C1E523E78 /* ChoiceBoardApp */,
+				F5056EEC29ACEF80AC0005FE /* ChoiceBoardAppTests */,
 				5FB0A90E6FA095BCF5022BC6 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		F5056EEC29ACEF80AC0005FE /* ChoiceBoardAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				D75B87AFE8E6149943F0B81A /* BoardLogicTests.swift */,
+			);
+			path = ChoiceBoardAppTests;
 			sourceTree = "<group>";
 		};
 		FDDAE347025889538A0BC30D /* Views */ = {
@@ -90,7 +119,10 @@
 			children = (
 				E04411EE3ABF2AC0C933032F /* BoardGridView.swift */,
 				632E8844067E91E08ECEED17 /* ChoiceTile.swift */,
+				0937FC19BCC132E6762FCB10 /* GazeSettingsView.swift */,
 				4AE77CADF7E16AC35B404C15 /* PageManagerView.swift */,
+				925DB0F1B2A6E7E2CDC54DB1 /* SpeechSettingsView.swift */,
+				0945B48E63E1E862D41FE5B4 /* SymbolPickerView.swift */,
 				8F8BB2A06043C1153569F3B9 /* TileEditorView.swift */,
 			);
 			path = Views;
@@ -116,6 +148,24 @@
 			productReference = 696529B07CA87D832295E866 /* ChoiceBoardApp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D64F87341343B9C56E01411D /* ChoiceBoardAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A1F85F3A1ED3D2A5DDA2EDC /* Build configuration list for PBXNativeTarget "ChoiceBoardAppTests" */;
+			buildPhases = (
+				DB22F79F6AE0B2C9244BFDDF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				865141E51840C295C6FCA933 /* PBXTargetDependency */,
+			);
+			name = ChoiceBoardAppTests;
+			packageProductDependencies = (
+			);
+			productName = ChoiceBoardAppTests;
+			productReference = 20488E0DF57BF44C485FCE94 /* ChoiceBoardAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -126,6 +176,10 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					790EE4CB5C8D2F0F26F31DE1 = {
+						DevelopmentTeam = DV8K8XQHD4;
+						ProvisioningStyle = Automatic;
+					};
+					D64F87341343B9C56E01411D = {
 						DevelopmentTeam = DV8K8XQHD4;
 						ProvisioningStyle = Automatic;
 					};
@@ -146,6 +200,7 @@
 			projectRoot = "";
 			targets = (
 				790EE4CB5C8D2F0F26F31DE1 /* ChoiceBoardApp */,
+				D64F87341343B9C56E01411D /* ChoiceBoardAppTests */,
 			);
 		};
 /* End PBXProject section */
@@ -161,15 +216,54 @@
 				4376995BD75667CFE368F7F9 /* ChoiceBoardApp.swift in Sources */,
 				AA691D698958139C82DD6515 /* ChoiceItem.swift in Sources */,
 				8DD599C6AA32AC3D3094A50C /* ChoiceTile.swift in Sources */,
+				72A0B398C31724050DB28C22 /* GazeSettingsView.swift in Sources */,
 				0935B0D3B52FE85F7E9B4CB1 /* PageManagerView.swift in Sources */,
 				17F17E8E704EDDAB332798F9 /* SpeechService.swift in Sources */,
+				5DB08A0D52E687FA0A479130 /* SpeechSettingsView.swift in Sources */,
+				E4CCCABAEAE3CCD07CC3F658 /* SymbolPickerView.swift in Sources */,
 				2D235051A7219C939EDE7F42 /* TileEditorView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB22F79F6AE0B2C9244BFDDF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02D7AA90986903C06A69D47A /* BoardLogicTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		865141E51840C295C6FCA933 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 790EE4CB5C8D2F0F26F31DE1 /* ChoiceBoardApp */;
+			targetProxy = 8EDF9123F1C3ADB3F5CD265C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		07CAC8E7B5B6DB96DA55BC53 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DV8K8XQHD4;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelrconnors.choiceboard.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChoiceBoardApp.app/ChoiceBoardApp";
+			};
+			name = Debug;
+		};
 		390C503C28C180B289DFB5E8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -189,6 +283,26 @@
 				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Debug;
+		};
+		5460BC698680339017B42D84 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = DV8K8XQHD4;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.michaelrconnors.choiceboard.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChoiceBoardApp.app/ChoiceBoardApp";
+			};
+			name = Release;
 		};
 		A70F784EB8507DD15CBEEEED /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -332,6 +446,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5A1F85F3A1ED3D2A5DDA2EDC /* Build configuration list for PBXNativeTarget "ChoiceBoardAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07CAC8E7B5B6DB96DA55BC53 /* Debug */,
+				5460BC698680339017B42D84 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		7DDDDB653081ECC0E50D68E8 /* Build configuration list for PBXNativeTarget "ChoiceBoardApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
