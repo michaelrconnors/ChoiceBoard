@@ -30,7 +30,7 @@ struct ChoiceTile: View {
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
             }
-            .frame(maxWidth: .infinity, minHeight: 160)
+            .frame(maxWidth: .infinity, minHeight: store.tileMinSize * 0.9)
             .padding(12)
             .background(pressed ? Color.accentColor.opacity(0.4) : Color(.secondarySystemBackground),
                         in: RoundedRectangle(cornerRadius: 20))

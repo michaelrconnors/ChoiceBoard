@@ -12,8 +12,27 @@ final class BoardStore: ObservableObject {
     @Published var messageBuffer: [ChoiceItem] = []
 
     private let storageKey = "choiceboard.pages.v1"
+    private let tileMinSizeKey = "choiceboard.layout.tileMinSize"
+    private let tileSpacingKey = "choiceboard.layout.tileSpacing"
+
+    /// Minimum tile width in points; gaze tuning is per-user.
+    @Published var tileMinSize: Double {
+        didSet {
+            UserDefaults.standard.set(tileMinSize, forKey: tileMinSizeKey)
+        }
+    }
+
+    /// Gap between tiles in points.
+    @Published var tileSpacing: Double {
+        didSet {
+            UserDefaults.standard.set(tileSpacing, forKey: tileSpacingKey)
+        }
+    }
 
     init() {
+        let defaults = UserDefaults.standard
+        tileMinSize = defaults.object(forKey: "choiceboard.layout.tileMinSize") as? Double ?? 180
+        tileSpacing = defaults.object(forKey: "choiceboard.layout.tileSpacing") as? Double ?? 24
         if let data = UserDefaults.standard.data(forKey: storageKey),
            let decoded = try? JSONDecoder().decode([BoardPage].self, from: data) {
             pages = decoded

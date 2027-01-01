@@ -9,10 +9,12 @@ struct BoardGridView: View {
     @State private var showingNewTile = false
     @State private var showingPageManager = false
     @State private var showingSpeechSettings = false
+    @State private var showingGazeSettings = false
 
-    private let columns = [
-        GridItem(.adaptive(minimum: 180, maximum: 260), spacing: 24)
-    ]
+    private var columns: [GridItem] {
+        [GridItem(.adaptive(minimum: store.tileMinSize, maximum: store.tileMinSize * 1.5),
+                   spacing: store.tileSpacing)]
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -32,6 +34,9 @@ struct BoardGridView: View {
         }
         .sheet(isPresented: $showingSpeechSettings) {
             SpeechSettingsView()
+        }
+        .sheet(isPresented: $showingGazeSettings) {
+            GazeSettingsView()
         }
     }
 
@@ -78,6 +83,11 @@ struct BoardGridView: View {
                         showingSpeechSettings = true
                     } label: {
                         Label("Voice & Speech", systemImage: "speaker.wave.3.circle.fill")
+                    }
+                    Button {
+                        showingGazeSettings = true
+                    } label: {
+                        Label("Gaze & Layout", systemImage: "eye.circle.fill")
                     }
                 } label: {
                     Label("Manage", systemImage: "ellipsis.circle.fill")
@@ -139,7 +149,7 @@ struct BoardGridView: View {
                         Text("Add")
                             .font(.title.weight(.bold))
                     }
-                    .frame(maxWidth: .infinity, minHeight: 160)
+                    .frame(maxWidth: .infinity, minHeight: store.tileMinSize * 0.9)
                     .padding(12)
                     .background(Color(.secondarySystemBackground),
                                 in: RoundedRectangle(cornerRadius: 20))
