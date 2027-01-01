@@ -11,17 +11,7 @@ struct TileEditorView: View {
     @State private var label: String = ""
     @State private var symbolName: String = ""
     @State private var spokenText: String = ""
-
-    /// A small curated set of symbols to start; families get the full
-    /// SF Symbols library via the system symbol picker later if needed.
-    private let symbolSuggestions = [
-        ("star.fill", "Favorite"), ("heart.fill", "Love"), ("person.fill", "Person"),
-        ("fork.knife", "Eat"), ("cup.and.saucer.fill", "Drink"), ("hand.point.up.fill", "Want"),
-        ("stop.circle.fill", "Stop"), ("checkmark.circle.fill", "Yes"), ("xmark.circle.fill", "No"),
-        ("face.smiling", "Happy"), ("house.fill", "Home"), ("car.fill", "Go"),
-        ("book.fill", "Read"), ("gamecontroller.fill", "Play"), ("music.note", "Music"),
-        ("sun.max.fill", "Outside"), ("moon.fill", "Bed"), ("tv.fill", "TV"),
-    ]
+    @State private var showingSymbolPicker = false
 
     var body: some View {
         NavigationStack {
@@ -32,30 +22,26 @@ struct TileEditorView: View {
                 }
 
                 Section("Symbol (optional)") {
-                    TextField("SF Symbol name", text: $symbolName)
-                        .autocorrectionDisabled()
-                        #if os(iOS)
-                        .textInputAutocapitalization(.never)
-                        #endif
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 16) {
-                            ForEach(symbolSuggestions, id: \.0) { name, _ in
-                                Button {
-                                    symbolName = name
-                                } label: {
-                                    VStack {
-                                        Image(systemName: name)
-                                            .font(.system(size: 36))
-                                        Text(name)
-                                            .font(.caption2)
-                                            .lineLimit(1)
-                                    }
-                                    .frame(width: 90)
-                                }
-                                .buttonStyle(.bordered)
+                    if symbolName.isEmpty {
+                        Button {
+                            showingSymbolPicker = true
+                        } label: {
+                            Label("Browse symbols…", systemImage: "photo.on.rectangle.angled")
+                                .frame(maxWidth: .infinity, alignment: .center)
+                        }
+                    } else {
+                        HStack {
+                            Image(systemName: symbolName)
+                                .font(.system(size: 36))
+                            Text(symbolName)
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Button {
+                                symbolName = ""
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
                             }
                         }
-                        .padding(.vertical, 8)
                     }
                 }
 
@@ -81,6 +67,9 @@ struct TileEditorView: View {
                 label = existing?.label ?? ""
                 symbolName = existing?.symbolName ?? ""
                 spokenText = existing?.spokenText ?? ""
+            }
+            .sheet(isPresented: $showingSymbolPicker) {
+                SymbolPickerView(selection: $symbolName)
             }
         }
     }

@@ -87,20 +87,41 @@ final class BoardStore: ObservableObject {
     }
 
     /// Starter vocabulary so the app is usable on first launch.
+    /// Only used on first launch (or after a reset); user edits persist.
     private static let defaultPages: [BoardPage] = [
-        BoardPage(name: "Favorites", symbolName: "star.fill", items: [
+        BoardPage(name: "My Words", symbolName: "star.fill", items: [
+            ChoiceItem(label: "snuggle", symbolName: "heart.fill", spokenText: "snuggle"),
+            ChoiceItem(label: "read a book", symbolName: "book.fill", spokenText: "read a book"),
             ChoiceItem(label: "I", symbolName: "person.fill"),
             ChoiceItem(label: "you", symbolName: "person.2.fill"),
             ChoiceItem(label: "want", symbolName: "hand.point.up.fill"),
-            ChoiceItem(label: "like", symbolName: "heart.fill"),
+            ChoiceItem(label: "like", symbolName: "hand.thumbsup.fill"),
             ChoiceItem(label: "more", symbolName: "plus.circle.fill"),
             ChoiceItem(label: "stop", symbolName: "stop.circle.fill"),
+        ]),
+        BoardPage(name: "Feelings", symbolName: "face.smiling", items: [
+            ChoiceItem(label: "happy", symbolName: "face.smiling"),
+            ChoiceItem(label: "sad", symbolName: "face.dashed.fill"),
+            ChoiceItem(label: "help", symbolName: "hand.raised.fill"),
+            ChoiceItem(label: "yes", symbolName: "checkmark.circle.fill"),
+            ChoiceItem(label: "no", symbolName: "xmark.circle.fill"),
+            ChoiceItem(label: "all done", symbolName: "stop.circle.fill"),
         ]),
         BoardPage(name: "Food", symbolName: "fork.knife", items: [
             ChoiceItem(label: "eat", symbolName: "fork.knife"),
             ChoiceItem(label: "drink", symbolName: "cup.and.saucer.fill"),
             ChoiceItem(label: "hungry", symbolName: "face.smiling"),
             ChoiceItem(label: "thirsty", symbolName: "drop.fill"),
+            ChoiceItem(label: "more", symbolName: "plus.circle.fill"),
+            ChoiceItem(label: "all done", symbolName: "stop.circle.fill"),
+        ]),
+        BoardPage(name: "Activities", symbolName: "gamecontroller.fill", items: [
+            ChoiceItem(label: "play", symbolName: "gamecontroller.fill"),
+            ChoiceItem(label: "music", symbolName: "music.note"),
+            ChoiceItem(label: "tv", symbolName: "tv.fill"),
+            ChoiceItem(label: "outside", symbolName: "sun.max.fill"),
+            ChoiceItem(label: "book", symbolName: "book.fill"),
+            ChoiceItem(label: "bed", symbolName: "bed.double.fill"),
         ]),
     ]
 }

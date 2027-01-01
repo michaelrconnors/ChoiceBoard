@@ -8,6 +8,7 @@ struct BoardGridView: View {
     @State private var editingItem: ChoiceItem?
     @State private var showingNewTile = false
     @State private var showingPageManager = false
+    @State private var showingSpeechSettings = false
 
     private let columns = [
         GridItem(.adaptive(minimum: 180, maximum: 260), spacing: 24)
@@ -28,6 +29,9 @@ struct BoardGridView: View {
         }
         .sheet(isPresented: $showingPageManager) {
             PageManagerView()
+        }
+        .sheet(isPresented: $showingSpeechSettings) {
+            SpeechSettingsView()
         }
     }
 
@@ -69,6 +73,11 @@ struct BoardGridView: View {
                         }
                     } label: {
                         Label("Import Boards", systemImage: "square.and.arrow.down")
+                    }
+                    Button {
+                        showingSpeechSettings = true
+                    } label: {
+                        Label("Voice & Speech", systemImage: "speaker.wave.3.circle.fill")
                     }
                 } label: {
                     Label("Manage", systemImage: "ellipsis.circle.fill")
