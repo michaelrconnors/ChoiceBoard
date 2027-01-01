@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Xcode ###
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+### macOS ###
+.DS_Store
